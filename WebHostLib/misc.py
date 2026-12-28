@@ -122,7 +122,7 @@ def tutorial_landing():
     worlds = AutoWorldRegister.world_types
     for world_name, world_type in worlds.items():
         current_world = tutorials[world_name] = {}
-        for tutorial in world_type.web.tutorials:
+        for tutorial in getattr(world_type.web, "tutorials", []):
             current_tutorial = current_world.setdefault(tutorial.tutorial_name, {
                 "description": tutorial.description, "files": {}})
             current_tutorial["files"][secure_filename(tutorial.file_name).rsplit(".", 1)[0]] = {
